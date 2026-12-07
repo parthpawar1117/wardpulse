@@ -5,6 +5,7 @@ import { BedCard } from './console/BedCard'
 import { BedDrawer } from './console/BedDrawer'
 import { EmergencyBanner } from './console/EmergencyBanner'
 import { FleetPanel } from './console/FleetPanel'
+import { HandoverPanel } from './console/HandoverPanel'
 import { Header } from './console/Header'
 import { PhonesPanel, RingToast } from './console/Phones'
 import { snapshotFromHash } from './console/snapshot'
@@ -14,6 +15,7 @@ import { DEMO_STAFF } from './console/staff'
 import { useAlarmTone } from './console/useAlarmTone'
 import { isPage, useRinging } from './console/useRinging'
 import { useWard } from './console/useWard'
+import { LabView } from './lab/LabView'
 import { useSync } from './sync/useSync'
 
 function Console() {
@@ -21,6 +23,8 @@ function Console() {
   const { state, clock, speed, setSpeed, paused, togglePause, actions } = useWard(sync.enqueue)
   const [openId, setOpenId] = useState<string | null>(null)
   const [phones, setPhones] = useState(false)
+  const [handover, setHandover] = useState(false)
+  const closeHandover = useCallback(() => setHandover(false), [])
   const [sound, setSound] = useState(false)
   const closeDrawer = useCallback(() => setOpenId(null), [])
   const ringing = useRinging(state.messages)
@@ -42,6 +46,7 @@ function Console() {
         onToggleSound={() => setSound((s) => !s)}
         pages={state.messages.filter(isPage).length}
         onPhones={() => setPhones((p) => !p)}
+        onHandover={() => setHandover(true)}
         uplink={{ online: sync.stats.online, queued: sync.stats.queued }}
       />
       <EmergencyBanner alarms={state.alarms} audit={state.audit} simTime={state.simTime} actions={actions} onOpen={setOpenId} />
@@ -71,6 +76,7 @@ function Console() {
       {phones && (
         <PhonesPanel staff={DEMO_STAFF} messages={state.messages} ringing={ringing} onSend={actions.chat} onClose={() => setPhones(false)} />
       )}
+      {handover && <HandoverPanel state={state} onClose={closeHandover} />}
       {!phones && <RingToast staff={DEMO_STAFF} ringing={ringing} onOpen={() => setPhones(true)} />}
     </main>
   )
@@ -78,12 +84,14 @@ function Console() {
 
 /** A link with '#snap=...' opens a frozen snapshot instead of the live console. */
 function App() {
-  const [snap, setSnap] = useState(() => snapshotFromHash(location.hash))
+  const [hash, setHash] = useState(() => location.hash)
   useEffect(() => {
-    const onHash = () => setSnap(snapshotFromHash(location.hash))
+    const onHash = () => setHash(location.hash)
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
+  if (hash === '#lab') return <LabView />
+  const snap = snapshotFromHash(hash)
   return snap ? <SnapshotView snap={snap} /> : <Console />
 }
 
