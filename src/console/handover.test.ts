@@ -51,7 +51,7 @@ describe('shift handover', () => {
   it('exports plain text a nurse can paste or print, with no patient names', () => {
     const text = handoverText(h)
     expect(text).toMatch(/^WardPulse shift handover/)
-    expect(text).toMatch(/Bed 5/)
+    expect(text).toMatch(/Bed 05: P1/)
     expect(text).not.toMatch(/Wankhede/)
     expect(text).toMatch(/simulated/i)
   })
