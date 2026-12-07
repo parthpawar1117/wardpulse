@@ -92,6 +92,12 @@ export function Header({
           Staff phones
           {pages > 0 && <span className="rounded-full bg-critical px-1.5 font-mono text-[10px] font-bold text-ground">{pages}</span>}
         </button>
+        <a
+          href="#lab"
+          className="rounded-md border border-edge px-3 py-1 text-sm hover:bg-edge/50 focus-visible:outline-2 focus-visible:outline-signal"
+        >
+          Validation lab
+        </a>
       </div>
     </header>
   )

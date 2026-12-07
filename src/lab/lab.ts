@@ -115,13 +115,18 @@ export function runSeed(seed: number, duration = 3600): SeedResult {
 const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0)
 
 export function runLab(seeds: number[] = [1, 2, 3, 4, 5], duration = 3600): LabReport {
-  const results = seeds.map((s) => runSeed(s, duration))
+  return summarise(seeds.map((s) => runSeed(s, duration)), duration)
+}
+
+/** Builds the report from per-seed results, so a worker can stream seeds and the page can summarise as they land. */
+export function summarise(results: SeedResult[], duration: number): LabReport {
+  const seeds = results
   const bedHours = (seeds.length * createDemoWard().length * duration) / 3600
   const stableHours = (seeds.length * STABLE_BEDS.length * duration) / 3600
   const leads = results.map((r) => r.leadTime).filter((x): x is number => x !== null)
   const p1 = results.map((r) => r.hypoxiaP1After).filter((x): x is number => x !== null)
   return {
-    seeds: results,
+    seeds,
     duration,
     bedHours,
     summary: {

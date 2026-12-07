@@ -14,6 +14,7 @@ import { DEMO_STAFF } from './console/staff'
 import { useAlarmTone } from './console/useAlarmTone'
 import { isPage, useRinging } from './console/useRinging'
 import { useWard } from './console/useWard'
+import { LabView } from './lab/LabView'
 import { useSync } from './sync/useSync'
 
 function Console() {
@@ -78,12 +79,14 @@ function Console() {
 
 /** A link with '#snap=...' opens a frozen snapshot instead of the live console. */
 function App() {
-  const [snap, setSnap] = useState(() => snapshotFromHash(location.hash))
+  const [hash, setHash] = useState(() => location.hash)
   useEffect(() => {
-    const onHash = () => setSnap(snapshotFromHash(location.hash))
+    const onHash = () => setHash(location.hash)
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
   }, [])
+  if (hash === '#lab') return <LabView />
+  const snap = snapshotFromHash(hash)
   return snap ? <SnapshotView snap={snap} /> : <Console />
 }
 
