@@ -52,3 +52,11 @@ body {
   font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
 }
+
+/* Printing the shift handover prints only the handover. */
+@media print {
+  body * { visibility: hidden; }
+  .handover, .handover * { visibility: visible; }
+  .handover { position: absolute; inset: 0; max-width: none; box-shadow: none; overflow: visible; }
+  .no-print { display: none; }
+}

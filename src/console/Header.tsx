@@ -12,6 +12,7 @@ export function Header({
   onToggleSound,
   pages,
   onPhones,
+  onHandover,
   uplink,
 }: {
   simTime: number
@@ -25,6 +26,7 @@ export function Header({
   /** Pages sent to staff phones this shift. */
   pages: number
   onPhones: () => void
+  onHandover: () => void
   uplink: { online: boolean; queued: number }
 }) {
   return (
@@ -91,6 +93,13 @@ export function Header({
         >
           Staff phones
           {pages > 0 && <span className="rounded-full bg-critical px-1.5 font-mono text-[10px] font-bold text-ground">{pages}</span>}
+        </button>
+        <button
+          type="button"
+          onClick={onHandover}
+          className="rounded-md border border-edge px-3 py-1 text-sm hover:bg-edge/50 focus-visible:outline-2 focus-visible:outline-signal"
+        >
+          Shift handover
         </button>
         <a
           href="#lab"
