@@ -4,7 +4,13 @@
 
 One nurse watching many beds needs to know three things: which patient is getting worse, which alarm is only a loose sensor, and whether any data was lost when the internet dropped. WardPulse answers all three for monitors that cost thousands of rupees, not lakhs.
 
+**Live demo: https://wardpulse-cyan.vercel.app** · [validation lab](https://wardpulse-cyan.vercel.app/#lab) (simulated data)
+
 > Built during CODEFESTTHON 2026 (22–24 Nov 2026). The commit history in this repo is the build log.
+>
+> **After the hackathon:** the validation lab, the shift handover and the hosted demo were added on the
+> `post-hackathon/complete` branch from 7 Dec 2026, after the deadline. The submitted build is the
+> `feat/wardpulse` branch at commit `84ec39c`.
 >
 > **AI disclosure:** WardPulse was built with AI-assisted development. The idea, scope and product decisions were directed by the author; every step was committed in the open as it happened, with tests, and the reasoning behind the design is documented in [docs/](docs/).
 
@@ -18,8 +24,8 @@ One nurse watching many beds needs to know three things: which patient is gettin
 | Central station UI | ✅ done, tested |
 | Alarm escalation, staff phones and audit log | ✅ done, tested |
 | Offline-first sync and fleet health | ✅ done, tested |
-| Validation lab and shift handover | ⏳ next |
-| Hardware bridge (`bridge.py`) | ⏳ |
+| Validation lab and shift handover | ✅ done, tested (post-hackathon) |
+| Hardware bridge (`bridge.py`) | ⏳ needs a real hub to test against |
 
 ## Run it
 
@@ -29,6 +35,32 @@ npm run dev      # console at http://localhost:5173
 npm test         # unit tests
 npm run build    # production build
 ```
+
+## Validation lab
+
+Open the console's **Validation lab** (or `/#lab`). It replays one hour of the 8-bed demo ward per seed
+through the same signal engine and alarm pipeline the console uses, with nobody acknowledging anything, and
+compares it with a naive bedside monitor that alarms on HR above 110 or SpO₂ below 92. The same code runs in
+`npm test` (`src/lab/lab.test.ts`). Results on seeds 1–5 (40 bed-hours):
+
+| Measure | WardPulse | Naive monitor |
+|---|---|---|
+| Warning before the slow deterioration crosses the threshold | **18.5 min** on average (worst seed 18.4) | 0 (it is the threshold) |
+| Acute hypoxia onset → P1 emergency | **59 s** on average (worst 62 s) | — |
+| Clinical false alarms on stable beds, per bed-hour | **0.00** | 0.33 |
+| Readings held as untrusted while a patient moves | **98.8%** | 0% (it alarms on them) |
+| Clean readings trusted | 100.0% | — |
+
+These are simulated patients and sensors. They show the engine does what it is designed to do on the scenarios
+it was designed for; they are not clinical evidence.
+
+## Shift handover
+
+**Shift handover** in the header freezes the ward at that moment and lists the beds to look at first (open
+alarms by priority, beds not stable, node batteries below 25%), then one line per bed: status, last trusted
+vitals, change over the last 10 minutes and the alarms raised, escalated and acknowledged this shift.
+**Copy text** gives a plain-text version without patient names, like the staff alerts; **Print** prints only
+the handover.
 
 ## How it fits together
 
