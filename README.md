@@ -1,4 +1,4 @@
-# WardPulse
+# WardPulse.
 
 **An offline-first ward console for low-cost patient monitors.**
 
