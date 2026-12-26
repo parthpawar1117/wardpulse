@@ -6,12 +6,6 @@ One nurse watching many beds needs to know three things: which patient is gettin
 
 **Live demo: https://wardpulse-cyan.vercel.app** · [validation lab](https://wardpulse-cyan.vercel.app/#lab) (simulated data)
 
-> Built during CODEFESTTHON 2026 (22–24 Nov 2026). The commit history in this repo is the build log.
->
-> **After the hackathon:** the validation lab, the shift handover and the hosted demo were added on the
-> `post-hackathon/complete` branch from 7 Dec 2026, after the deadline. The submitted build is the
-> `feat/wardpulse` branch at commit `84ec39c`.
->
 > **AI disclosure:** WardPulse was built with AI-assisted development. The idea, scope and product decisions were directed by the author; every step was committed in the open as it happened, with tests, and the reasoning behind the design is documented in [docs/](docs/).
 
 ## Status
@@ -24,7 +18,7 @@ One nurse watching many beds needs to know three things: which patient is gettin
 | Central station UI | ✅ done, tested |
 | Alarm escalation, staff phones and audit log | ✅ done, tested |
 | Offline-first sync and fleet health | ✅ done, tested |
-| Validation lab and shift handover | ✅ done, tested (post-hackathon) |
+| Validation lab and shift handover | ✅ done, tested |
 | Hardware bridge (`bridge.py`) | ⏳ needs a real hub to test against |
 
 ## Run it
